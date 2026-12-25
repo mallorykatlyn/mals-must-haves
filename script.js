@@ -32,4 +32,23 @@
     link.rel = "nofollow sponsored noopener noreferrer";
     link.target = "_blank";
   });
+  // Temporary Mals Must Haves API connection test
+  const status = document.createElement("p");
+  status.textContent = "Checking API connection...";
+  status.style.cssText = "text-align:center;padding:12px;";
+  document.querySelector(".site-footer")?.appendChild(status);
+
+  fetch("https://mals-must-haves-api.malloryandrews27.workers.dev/health")
+    .then(response => {
+      if (!response.ok) throw new Error("API request failed");
+      return response.json();
+    })
+    .then(data => {
+      status.textContent = data.success
+        ? "API connection successful!"
+        : "API response needs checking.";
+    })
+    .catch(() => {
+      status.textContent = "API connection failed. Please check settings.";
+    });
 })();
