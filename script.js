@@ -50,5 +50,5 @@
     })
     .catch(() => {
       status.textContent = "API connection failed. Please check settings.";
-    });
+   });
 })();
